@@ -1,0 +1,24 @@
+name: dokime
+
+services:
+    app:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        ports:
+            - '8000:8000'
+            - '5173:5173'
+        volumes:
+            - .:/app
+            - dokime-gocache:/root/.cache/go-build
+            - dokime-gomodcache:/root/.cache/go-mod
+            - dokime-node-modules:/app/node_modules
+            - dokime-npm-cache:/root/.npm
+        command: sleep infinity
+        tty: true
+
+volumes:
+    dokime-gocache:
+    dokime-gomodcache:
+    dokime-node-modules:
+    dokime-npm-cache:

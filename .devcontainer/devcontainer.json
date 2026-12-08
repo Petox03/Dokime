@@ -1,0 +1,15 @@
+{
+    "name": "Dokime Dev",
+    "dockerComposeFile": ["../compose.yml"],
+    "service": "app",
+    "workspaceFolder": "/app",
+    "customizations": {
+        "vscode": {
+            "extensions": ["golang.Go", "Vue.volar"],
+            "settings": {
+                "go.gopath": "/go",
+                "go.useLanguageServer": true
+            }
+        }
+    }
+}

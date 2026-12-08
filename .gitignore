@@ -1,0 +1,43 @@
+# Compile (pueden no tener extensión)
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Tests
+*.out
+*.test
+*.prof
+
+# Reload
+/tmp/
+/bin/
+
+
+# Dependency Manager
+/vendor/
+
+
+# environment var
+.env
+.env.local
+
+# Laravel Go
+/app
+/node_modules
+/.vite
+/public/build
+/public/hot
+/bootstrap/ssr
+/storage/framework/air
+/storage/framework/air-queue
+/storage/database.sqlite
+/storage/database.sqlite-shm
+/storage/database.sqlite-wal
+
+# Bootstrap temporal
+/.tmp-bootstrap/
+
+# Documentación interna y planes locales
+/.devin/
