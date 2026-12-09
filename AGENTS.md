@@ -26,6 +26,17 @@ This is a full-stack Laravel for Go application with an Inertia + Vue + TypeScri
 - Lint/format frontend: `npm run check` / `npm run check:fix`
 - Build frontend assets: `npm run build` (or `npm run build:ssr` for SSR)
 
+## Local development environment
+
+Everything runs inside Docker — the host Windows machine has no Go, Node, or PHP project tooling. Always run commands inside the container, never on the host.
+
+- `make up` starts the environment. The container's command is `laravel dev` (with `restart: unless-stopped`), so the web server, queue worker, and Vite start automatically — no manual `serve` step. The app is served at `http://localhost:8080` (host port 8080 → container port 8000, where `laravel serve` listens; port 8000 on the host is deliberately avoided because it collides with the user's work projects).
+- `laravel dev` hot-reloads: saving a `.go` file rebuilds and restarts the server, frontend edits hot-reload through Vite. Do not restart things manually after code edits — check `make logs` instead.
+- The Makefile is the interface for everything. Run `make` (no args) to list all targets. Every `laravel` command has a target with the same name (`make migrate`, `make route:list`, `make queue:failed`); pass arguments with `args`, e.g. `make make:migration args="create_posts_table"`. Lifecycle: `make up`/`down`/`stop`/`restart`/`logs`/`bash`/`ps`. Verification: `make test`/`vet`/`fmt`/`types`/`check`/`check-fix` or all at once with `make verify`.
+- `make bash` opens a shell inside the container for anything the Makefile doesn't cover. Direct equivalent of any target: `docker compose exec app laravel <command>`.
+- `make` targets execute inside the container via `docker compose exec`, so the container must be running (`make up` first) for any laravel/test/npm target to work.
+- Windows caveat: the user's PowerShell profile may shadow `make` with a custom alias; if `make` behaves like `php artisan make:`, that's the host alias, not the Makefile.
+
 ## Conventions
 
 - Check the installed framework docs first. Never guess Laravel for Go APIs from Laravel PHP or other Go frameworks—use the `writing-laravel-go-apps` skill to locate and read the exact Markdown docs for the installed `go.laravel.com` version.

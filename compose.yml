@@ -6,7 +6,7 @@ services:
             context: .
             dockerfile: Dockerfile
         ports:
-            - '8000:8000'
+            - '8080:8000'
             - '5173:5173'
         volumes:
             - .:/app
@@ -14,7 +14,8 @@ services:
             - dokime-gomodcache:/root/.cache/go-mod
             - dokime-node-modules:/app/node_modules
             - dokime-npm-cache:/root/.npm
-        command: sleep infinity
+        command: laravel dev
+        restart: unless-stopped
         tty: true
 
 volumes:
