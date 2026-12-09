@@ -37,6 +37,16 @@ Everything runs inside Docker — the host Windows machine has no Go, Node, or P
 - `make` targets execute inside the container via `docker compose exec`, so the container must be running (`make up` first) for any laravel/test/npm target to work.
 - Windows caveat: the user's PowerShell profile may shadow `make` with a custom alias; if `make` behaves like `php artisan make:`, that's the host alias, not the Makefile.
 
+## Commit conventions
+
+Commits follow Conventional Commits (Angular type set), enforced by commitlint via a husky `commit-msg` hook. Show the commit message to the user for approval before committing. Never add `Co-Authored-By` or tool attribution.
+
+Format: `<type>(<optional scope>): <imperative description in English>` — one commit, one type; if a change doesn't fit a single type, split it into separate commits.
+
+Types: `feat` (new functionality), `fix` (bug fix), `perf` (performance), `build` (build system or dependencies), `ci` (pipelines), `chore` (maintenance), `docs`, `style` (formatting only), `refactor`, `revert`, `test`.
+
+Breaking changes: append `!` after the type/scope, e.g. `feat(api)!: drop support for legacy tokens`.
+
 ## Conventions
 
 - Check the installed framework docs first. Never guess Laravel for Go APIs from Laravel PHP or other Go frameworks—use the `writing-laravel-go-apps` skill to locate and read the exact Markdown docs for the installed `go.laravel.com` version.
